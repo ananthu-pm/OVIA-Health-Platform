@@ -1,0 +1,73 @@
+{% include 'public_header.html' %}
+<!-- ======= Hero Section ======= -->
+  <section id="hero" class="hero">
+
+    <div class="info d-flex align-items-center">
+      <div class="container">
+        <div class="row justify-content-center">
+          <div class="col-lg-6 text-center">
+            <h2 data-aos="fade-down">Welcome to <span>PHC</span></h2>
+
+<style type="text/css">
+  body{
+     background-image: url("/static/images/p2.jpg");
+     background-repeat: no-repeat;
+     background-size: 1600px 450px;
+
+  }
+  .main{
+    background-color: white;
+  }
+
+</style>
+<div class="main">
+	<center>
+        <h1 style="color: black;">Login</h1>
+        <form method="post">
+	        <table class="table">
+		      <tr>
+			    <th>Username</th>
+			      <td><input type="text" required="" class="form-control" name="uname"></td>
+		      </tr>
+		      <tr>
+			    <th>Password</th>
+			      <td><input type="password" required="" class="form-control" name="pwd"></td><br>
+		      </tr>
+		      <tr>
+		    	<td style="text-align: center;" colspan="2">
+				  <input  class="btn btn-info" type="submit" name="login" value="Login">
+			    </td>
+		      </tr>
+	        </table>
+        </form>
+    </center>
+</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="hero-carousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="5000">
+
+      <div class="carousel-item active" style="background-image: url(static/imgages/preg1.jpg)"></div>
+      <div class="carousel-item" style="background-image: url(static/img/hero-carousel/hero-carousel-2.jpg)"></div>
+      <div class="carousel-item" style="background-image: url(static/img/hero-carousel/hero-carousel-3.jpg)"></div>
+      <div class="carousel-item" style="background-image: url(static/img/hero-carousel/hero-carousel-4.jpg)"></div>
+      <div class="carousel-item" style="background-image: url(static/img/hero-carousel/hero-carousel-5.jpg)"></div>
+
+      <a class="carousel-control-prev" href="#hero-carousel" role="button" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon bi bi-chevron-left" aria-hidden="true"></span>
+      </a>
+
+      <a class="carousel-control-next" href="#hero-carousel" role="button" data-bs-slide="next">
+        <span class="carousel-control-next-icon bi bi-chevron-right" aria-hidden="true"></span>
+      </a>
+
+    </div>
+
+  </section><!-- End Hero Section -->
+
+</div>
+
+</form>
+</center>
+{% include 'footer.html'%}

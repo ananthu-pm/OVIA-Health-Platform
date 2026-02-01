@@ -1,0 +1,57 @@
+{% include 'phc_header.html' %}
+<center>
+	 <style type="text/css">
+		th,td{
+			padding: 20px;
+		}
+	</style>
+<h1>ADD Vaccination Details</h1>
+<form method="post">
+	{% if data['up'] %}
+	<table width="50%">
+	<tr>
+		<th>Vaccination</th>
+		<td><input type="text" name="vaccination" required="" value="{{data['up'][0]['vaccination']}}" placeholder="Enter Vaccination" class="form-control"></td>
+	</tr>
+	<tr>
+		<th>Details</th>
+		<td><textarea name="details" required="" class="form-control">{{data['up'][0]['details']}}</textarea></td>
+	</tr>
+	<tr>
+		<td style="text-align: center;" colspan="2"><input type="submit" class="btn btn-success" name="update" value="ADD"></td>
+	</tr>
+</table>
+	{% else %}
+<table width="50%">
+	<tr>
+		<th>Vaccination</th>
+		<td><input type="text" name="vaccination" required="" placeholder="Enter Vaccination" class="form-control"></td>
+	</tr>
+	<tr>
+		<th>Details</th>
+		<td><textarea name="details" required="" class="form-control"></textarea></td>
+	</tr>
+	<tr>
+		<td style="text-align: center;" colspan="2"><input class="btn btn-success" type="submit" name="vacc_add" value="ADD"></td>
+	</tr>
+</table>
+{% endif%}
+<table class="table">
+	<tr>
+		<th>Vaccination</th>
+		<th>Details</th>
+		<th>Date</th>
+	</tr>
+	{% for i in data['view'] %}
+	<tr>
+		<td>{{i['vaccination']}}</td>
+		<td>{{i['details']}}</td>
+		<td>{{i['date']}}</td>
+		<td><a class="btn btn-success" href="?action=update&vaccination_id={{i['vaccination_id']}}&user_id={{'user_id'}}">Update</a></td>
+		<td><a class="btn btn-danger" href="?action=delete&vaccination_id={{i['vaccination_id']}}&user_id={{'user_id'}}">Delete</a></td>
+	</tr>
+	{% endfor %}
+</table>
+</form>
+</center>
+{% include 'footer.html'%}

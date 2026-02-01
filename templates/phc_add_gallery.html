@@ -1,0 +1,50 @@
+{% include 'phc_header.html'%}
+{% if data['up']%}
+<center>
+	<form method="post" enctype="multipart/form-data">
+<table>
+	<tr>
+		<th>Add Photo</th>
+		<td><input class="form-control" type="file"  required="" name="photo" class="form-control" >{{data['up'][0]['images']}}</td>
+	</tr>
+	<tr>
+		<td style="text-align: center;" colspan="2"><input type="submit" name="update" class="btn btn-success"></td>
+	</tr>
+</table>
+</center>
+{% else %}
+<center>
+	<form method="post" enctype="multipart/form-data">
+<table>
+	<h1>Add Photo</h1>
+	<tr>
+		<th>Add Photo</th>
+		<td><input class="form-control" type="file" required="" name="photo" class="form-control" ></td>
+	</tr>
+	<tr>
+		<td style="text-align: center;" colspan="2"><input type="submit" name="add_photo" class="btn btn-success"></td>
+	</tr>
+</table>
+</center>
+</form>
+{% endif%}
+<table class="table">
+	<h2 style="text-align: center;">Gallery</h2>
+	<tr>
+		<th>index</th>
+		<th>Image</th>
+	</tr>
+	{% for i in data['view'] %}
+	<tr>
+		<td>{{loop.index}}</td>
+	
+		<td><img src="/{{i['images']}}" width="150px" height="150px"></td>
+		<td><a class="btn btn-success" href="?action=update&ga_id={{i['ga_id']}}">Update</a></td>
+		<td><a class="btn btn-danger" href="?action=delete&ga_id={{i['ga_id']}}">Delete</a></td>
+
+	</tr>
+	{% endfor %}
+</table>
+
+
+{% include 'footer.html' %}

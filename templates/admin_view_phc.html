@@ -1,0 +1,31 @@
+{% include 'admin_header.html'%}
+
+<table class="table">
+	<center><h1>PHC</h1></center>
+	<tr>
+		<th>Name</th>
+		<th>Place</th>
+		<th>Email</th>
+		<th>Phone</th>
+		<th>Pincode</th>
+	</tr>
+	{% for i in data['view'] %}
+	<tr>
+		<td>{{i['name']}}</td>
+		<td>{{i['place']}}</td>
+		<td>{{i['email']}}</td>
+		<td>{{i['phone']}}</td>
+		<td>{{i['pincode']}}</td>
+		{% if i['user_type']=='pending' %}
+		<td><a class="btn btn-success" href="?action=update&login_id={{i['login_id']}}">Accept</a></td>
+		<td><a class="btn btn-danger" href="?action=delete&login_id={{i['login_id']}}">Reject</a></td>
+		{% else %}
+		<td><a class="btn btn-success" href="admin_edit_phc?phc_id={{i['phc_id']}}">Edit</a></td>
+		<td><a class="btn btn-danger" href="?action=delete&login_id={{i['login_id']}}">Delete</a></td>
+		{% endif %}
+
+	</tr>
+	{% endfor%}
+</table>
+
+{% include 'footer.html' %}

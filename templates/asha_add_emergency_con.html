@@ -1,0 +1,79 @@
+{% include 'asha_header.html'%}
+<center>
+	  <style type="text/css">
+		th,td{
+			padding: 20px;
+		}
+	</style>
+<form method="post">
+	{% if data['up']%}
+	<table width="50%">
+		<h1>Emergency Contact</h1>
+		<tr>
+			<th>Phone</th>
+			<td><input type="text" maxlength="10" minlength="8"required="" name="phone" class="form-control" value="{{data['up'][0]['phone']}}" placeholder="Enter Phone number" pattern="[0-9]{10}+${10}"></td>
+		</tr>
+		<tr>
+			<th>Home Address</th>
+			<td><textarea name="home_address" required="" class="form-control">{{data['up'][0]['home_address']}}</textarea></td>
+		</tr>
+		<tr>
+			<th>Office Address</th>
+			<td><textarea class="form-control" required="" name="office_address">{{data['up'][0]['office_address']}}</textarea></td>
+		</tr>
+		<tr>
+			<th>Relationship with</th>
+			<td><input class="form-control" type="text" required="" name="relation" class="form-control" value="{{data['up'][0]['relationship']}}"></td>
+		</tr>
+		<tr>
+			<td style="text-align: center;" colspan="2"><input type="submit" name="update" class="btn btn-success"></td>
+		</tr>
+	</table>
+	{% else %}
+	<table width="50%">
+		<h1>Emergency Contact</h1>
+		<tr>
+			<th>Phone</th>
+			<td><input type="text" maxlength="10" minlength="8" name="phone" required="" class="form-control" placeholder="Enter Phone number" pattern="[0-9]{10}+${10}"></td>
+		</tr>
+		<tr>
+			<th>Home Address</th>
+			<td><textarea required="" name="home_address" class="form-control"></textarea></td>
+		</tr>
+		<tr>
+			<th>Office Address</th>
+			<td><textarea class="form-control" required="" name="office_address"></textarea></td>
+		</tr>
+		<tr>
+			<th>Relationship with</th>
+			<td><input type="text" class="form-control" required="" name="relation"></td>
+		</tr>
+		<tr>
+			<td style="text-align: center;" colspan="2"><input type="submit" name="emp_add" class="btn btn-success"></td>
+		</tr>
+	</table>
+	{% endif%}
+	<table class="table">
+		<h2>View Details</h2>
+		<tr>
+			<th>Phone</th>
+			<th>Home Address</th>
+			<th>Office address</th>
+			<th>Relationship</th>
+		</tr>
+		{% for i in data['view']%}
+		<tr>
+			<td>{{i['phone']}}</td>
+			<td>{{i['home_address']}}</td>
+			<td>{{i['office_address']}}</td>
+			<td>{{i['relationship']}}</td>
+			<td><a href="?action=update&user_id={{i['user_id']}}" class="btn btn-info">Update</a></td>
+			<td><a href="?action=delete&user_id={{i['user_id']}}" class="btn btn-danger">Delete</a></td>
+
+		</tr>
+		{% endfor %}
+				
+	</table>
+</form>
+</center>
+{% include 'footer.html' %}

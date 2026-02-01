@@ -1,0 +1,411 @@
+{% include 'asha_header.html' %}
+ <style type="text/css">
+		th,td{
+			padding: 20px;
+		}
+	</style>
+<body>
+	<CENTER>
+<h1>Risk Assessment</h1>
+
+	<form method="post">
+		{% if data['up'] %}
+			<table width="50%"> 
+		<tr>
+			<th>Diabetic</th>
+			<td>
+				<select name="uname" class="form-control" id="usernameInput">
+					<option value="no">no</option>
+					<option value="yes">yes</option>
+				</select>
+			</td>
+		</tr>
+		
+    <tr id="passwordRow" style="display: none;">
+			<th>Gestational</th>
+			<td>
+				<select name="password" required=""  class="form-control">
+					<option value="Yes">Yes</option>
+					<option value="No">No</option>
+				</select>
+			</td>
+		</tr>
+
+ 
+
+<script>
+    document.getElementById("usernameInput").addEventListener("input", function () {
+        const passwordRow = document.getElementById("passwordRow");
+        if (this.value.trim() !== "") {
+            passwordRow.style.display = "table-row";
+        } else {
+            passwordRow.style.display = "none";
+        }
+    });
+</script>
+		<tr>
+			<th>Hypertension</th>
+			<td>
+				<select name="hypertension" required=""  class="form-control">
+					<option value="Yes">Yes</option>
+					<option value="No">No</option>
+				</select>
+			</td>
+		</tr>
+		<tr>
+			<th>Asthma</th>
+			<td>
+				<select name="asthma" required=""  class="form-control">
+					<option value="Yes">Yes</option>
+					<option value="No">No</option>
+				</select>
+			</td>
+		</tr>
+		<tr>
+			<th>Heart diseases</th>
+			<td>
+				<select name="Heart_diseases" required=""  class="form-control">
+					<option value="YES">Yes</option>
+					<option value="NO">No</option>
+				</select>
+			</td>
+		</tr>
+			<tr>
+			<th>Infection</th>
+			<td>
+				<select name="Infection" required=""  class="form-control">
+					<option value="No">No</option>
+					<option value="Yes">Yes</option>
+				</select>
+			</td>
+		</tr>
+			<tr>
+			<th>Genetic factors</th>
+			<td>
+				<select name="Genetic" class="form-control" id="Genetic_factors">
+					<option value="no">no</option>
+					<option value="yes">yes</option>
+				</select>
+			</td>
+		</tr>
+			 <tr id="passwordRows" style="display: none;">
+			<th>If any Specify</th>
+			<td>
+					<input type="text" name="Specify"   class="form-control">>
+					
+			</td>
+		</tr>
+	<script>
+    document.getElementById("Genetic_factors").addEventListener("input", function () {
+        const passwordRows = document.getElementById("passwordRows");
+        if (this.value.trim() !== "") {
+            passwordRows.style.display = "table-row";
+        } else {
+            passwordRows.style.display = "none";
+        }
+    });
+</script>
+		<tr>
+			<th>Maternal mental health</th>
+			<td>
+				<select name="mental_health" required="" class="form-control">
+					<option value="depression">Depression</option>
+					<option value="anxiety">Anxiety</option>
+					<option value="Others">Others</option>
+				</select>
+			</td>
+		</tr>
+		<tr>
+			<th>Smoke cigarettes or use of other products </th>
+			<td>	<select name="cigarettes" required=""  class="form-control">
+					<option value="YES">Yes</option>
+					<option value="NO">No</option>
+				</select></td>
+		</tr>
+		<tr>
+			<th>Use of any  following drug substance</th>
+			<td>	<select name="drug" required=""  class="form-control">
+					<option value="Alcohol">Alcohol</option>
+					<option value="Amphetamines">Amphetamines</option>
+					<option value="Cocaine">Cocaine</option>
+					<option value="Inhalant">Inhalant</option>
+					<option value="Marijuana">Marijuana</option>
+					<option value="Methadone">Methadone</option>
+					<option value="None">None</option>
+					<option value="Others">Others</option>
+				</select></td>
+		</tr>
+		<tr>
+			<th>Use of  any contraceptives</th>
+			<td><select name="contraceptives" required=""  class="form-control">
+					<option value="YES">Yes</option>
+					<option value="NO">No</option>
+				</select></td>
+		</tr>
+		<tr>
+			<th>Are you experienced anu unusual symptoms during pregnancy</th>
+			<td><select name="unsual_sym" required=""  class="form-control">
+					<option value="YES">Yes</option>
+					<option value="NO">No</option>
+				</select></td>
+		</tr>
+		<tr>
+			<th>Have you had any vaginal bleeding or abdominal pain</th>
+			<td><select name="vaginal" required=""  class="form-control">
+					<option value="YES">Yes</option>
+					<option value="NO">No</option>
+				</select></td>
+		</tr>
+		<tr>
+			<th>Have you experienced any domestic violence or abuse during pregnancy</th>
+			<td><select name="domestic" required=""  class="form-control">
+					<option value="YES">Yes</option>
+					<option value="NO">No</option>
+				</select></td>
+
+		</tr>
+
+	
+		
+			
+		
+		<tr>
+			<td style="text-align: center;" colspan="2"><input type="submit" name="update" class="btn btn-success" value="ADD"></td>
+		</tr>
+
+	</table>
+		{%else%}
+	<table width="50%">
+		<tr>
+			<th>Diabetic</th>
+			<td>
+				<select name="uname" class="form-control" id="usernameInput">
+					<option value="no">no</option>
+					<option value="yes">yes</option>
+				</select>
+			</td>
+		</tr>
+		
+    <tr id="passwordRow" style="display: none;">
+			<th>Gestational</th>
+			<td>
+				<select name="password" required="" class="form-control">
+					<option value="Yes">Yes</option>
+					<option value="No">No</option>
+				</select>
+			</td>
+		</tr>
+
+ 
+
+<script>
+    document.getElementById("usernameInput").addEventListener("input", function () {
+        const passwordRow = document.getElementById("passwordRow");
+        if (this.value.trim() !== "") {
+            passwordRow.style.display = "table-row";
+        } else {
+            passwordRow.style.display = "none";
+        }
+    });
+</script>
+		<tr>
+			<th>Hypertension</th>
+			<td>
+				<select name="hypertension" required=""  class="form-control">
+					<option value="Yes">Yes</option>
+					<option value="No">No</option>
+				</select>
+			</td>
+		</tr>
+		<tr>
+			<th>Asthma</th>
+			<td>
+				<select name="asthma" required=""  class="form-control">
+					<option value="YES">Yes</option>
+					<option value="NO">No</option>
+				</select>
+			</td>
+		</tr>
+			<tr>
+			<th>Heart diseases</th>
+			<td>
+				<select name="Heart_diseases" required=""  class="form-control">
+					<option value="YES">Yes</option>
+					<option value="NO">No</option>
+				</select>
+			</td>
+		</tr>
+			<tr>
+			<th>Infection</th>
+			<td>
+				<select name="Infection" required="" class="form-control">
+					<option value="No">No</option>
+					<option value="Yes">Yes</option>
+				</select>
+			</td>
+		</tr>
+			<!-- <tr>
+			<th>Genetic factors</th>
+			<td>
+				<select name="Genetic_factors" required=""  class="form-control">
+					<option value="YES">Yes</option>
+					<option value="NO">No</option>
+				</select>
+			</td>
+		</tr>
+		<tr>
+			<th>If any Specify</th>
+			<td><textarea name="Specify" required="" class="form-control"></textarea></td>
+		</tr> -->
+		<tr>
+			<th>Genetic factors</th>
+			<td>
+				<select name="Genetic" class="form-control" id="Genetic_factors">
+					<option value="no">no</option>
+					<option value="yes">yes</option>
+				</select>
+			</td>
+		</tr>
+			 <tr id="passwordRows" style="display: none;">
+			<th>If any Specify</th>
+			<td>
+					<input type="text" name="Specify"   class="form-control">>
+					
+			</td>
+		</tr>
+	<script>
+    document.getElementById("Genetic_factors").addEventListener("input", function () {
+        const passwordRows = document.getElementById("passwordRows");
+        if (this.value.trim() !== "") {
+            passwordRows.style.display = "table-row";
+        } else {
+            passwordRows.style.display = "none";
+        }
+    });
+</script>
+		<tr>
+			<th>Maternal mental health</th>
+			<td>
+				<select name="mental_health" required="" class="form-control">
+					<option value="depression">Depression</option>
+					<option value="anxiety">Anxiety</option>
+					<option value="Others">Others</option>
+				</select>
+			</td>
+		</tr>
+		<tr>
+			<th>Smoke cigarettes or use of other products </th>
+			<td>	<select name="cigarettes" required=""  class="form-control">
+					<option value="YES">Yes</option>
+					<option value="NO">No</option>
+				</select></td>
+		</tr>
+		<tr>
+			<th>Use of any  following drug substance</th>
+			<td>	<select name="drug" required=""  class="form-control">
+					<option value="Alcohol">Alcohol</option>
+					<option value="Amphetamines">Amphetamines</option>
+					<option value="Cocaine">Cocaine</option>
+					<option value="Inhalant">Inhalant</option>
+					<option value="Marijuana">Marijuana</option>
+					<option value="Methadone">Methadone</option>
+					<option value="None">None</option>
+					<option value="Others">Others</option>
+				</select></td>
+		</tr>
+		<tr>
+			<th>Use of  any contraceptives</th>
+			<td><select name="contraceptives" required=""  class="form-control">
+					<option value="YES">Yes</option>
+					<option value="NO">No</option>
+				</select></td>
+		</tr>
+		<tr>
+			<th>Are you experienced anu unusual symptoms during pregnancy</th>
+			<td><select name="unsual_sym" required=""  class="form-control">
+					<option value="YES">Yes</option>
+					<option value="NO">No</option>
+				</select></td>
+		</tr>
+		<tr>
+			<th>Have you had any vaginal bleeding or abdominal pain</th>
+			<td><select name="vaginal" required=""  class="form-control">
+					<option value="YES">Yes</option>
+					<option value="NO">No</option>
+				</select></td>
+		</tr>
+		<tr>
+			<th>Have you experienced any domestic violence or abuse during pregnancy</th>
+			<td><select name="domestic" required=""  class="form-control">
+					<option value="YES">Yes</option>
+					<option value="NO">No</option>
+				</select></td>
+
+		</tr>
+
+	
+		<tr>
+			<td style="text-align: center;" colspan="2"><input type="submit" name="add_risk" value="ADD" class="btn btn-success"></td>
+		</tr>
+
+	</table>
+	{% endif %}
+	<h1>Risk Assessment</h1>
+	<table class="table table-bordered" style="text-align: center;">
+		{% for i in data['view'] %}
+		<tr>
+
+			<th width="800px">Diabetic</th>
+			<td>{{i['diabetic']}}</td></tr>
+			<tr>
+
+			<th>Gestational</th>
+			<td>{{i['gestational']}}</td></tr>
+			<tr>
+			<th>Hypertension</th>
+			<td>{{i['hypertension']}}</td></tr>
+			<tr>
+			<th>Asthma</th>
+			<td>{{i['asthma']}}</td></tr>
+			<tr>
+				<th>Heart diseases</th>
+				<td>{{i['Heart_diseases']}}</td></tr>
+				<tr>
+				<th>Infection</th>
+				<td>{{i['Infection']}}</td></tr>
+				<tr>
+				<th>Genetic factors</th>
+				<td>{{i['Genetic_factors']}}</td></tr>
+				<tr>
+				<th>If any Specify</th>
+			    <td>{{i['Specify']}}</td></tr>
+				<tr>
+				<th>Maternal mental health</th>
+				<td>{{i['mental_health']}}</td></tr>
+				<tr>
+				<th>Smoke cigarettes or use of other products </th>
+				<td>{{i['cigarettes']}}</td></tr>
+				<tr>
+				<th>Use of any  following drug substance</th>
+				<td>{{i['drug']}}</td></tr>
+				<tr><th>Use of  any contraceptives</th>
+					<td>{{i['contraceptives']}}</td></tr>
+<tr><th>Are you experienced anu unsual symptoms during pregnancy</th>
+<td>{{i['unsual_sym']}}</td></tr>
+<tr><th>Have you had any vaginal bleeding or abdominal pain</th><td>{{i['vaginal']}}</td></tr>
+			<tr><th>Have you experienced any domestic violence or abuse during pregnancy</th>
+				<td>{{i['domestic']}}</td></tr>
+		
+		<tr>
+
+			
+			
+			<td style="text-align: right;" ><a class="btn btn-success" href="?action=update&user_id={{i['user_id']}}">Update</a></td>
+			<td style="text-align: left;" ><a class="btn btn-danger" href="?action=delete&user_id={{i['user_id']}}">Delete</a></td>
+		</tr>
+		{% endfor %}
+	</table>
+	</form>
+</CENTER>
+
+{% include 'footer.html' %}

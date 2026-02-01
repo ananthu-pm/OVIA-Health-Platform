@@ -1,0 +1,87 @@
+{% include 'phc_header.html'%}
+ <style type="text/css">
+		th,td{
+			padding: 20px;
+		}
+	</style>
+
+	
+	<center>
+
+<h1>medical_details</h1>
+<table class="table">	
+
+
+
+		<table class="table table-bordered" style="text-align: center;"> 
+				{% for i in data['view']%}
+			<tr>
+				
+				<th width="800px">Blood sugar</th>
+				<td>{{i['blood_sugar']}}</td></tr>
+				<tr>
+				<th>Pressure</th>
+			<td>{{i['pressure']}}</td></tr>
+			<tr>
+				<th>Blood pressure</th>
+				<td>{{i['blood_pressure']}}</td>
+			</tr>
+			<tr>
+				<th>Allergies</th>
+			<td>{{i['allergies']}}</td></tr>
+			<tr>
+				<th>type of allergy</th>
+				<td>{{i['typeallergy']}}</td>
+			</tr>
+				<tr><th>Surgical History</th>
+				<td>{{i['surgical_history']}}</td></tr>
+				<tr>
+					<th>surgical file</th>
+				<td><img src="/{{i['surgical_file']}}" width="150px" height="150px"></td></tr>
+				</tr>
+				<tr>
+					<th>Last mensuration date</th>
+					<td>{{i['mensuration']}}</td>
+				</tr>
+				<tr>
+					<th>Estimated due date</th>
+					<td>{{i['Estimated']}}</td>
+				</tr>
+				<tr>
+					<th>Have you had previous pregnancies</th>
+					<td>{{i['pre_pregn']}}</td>
+				</tr>
+				<tr>
+					<th>If yes how many pregnancies have you had</th>
+					<td>{{i['many_preg']}}</td>
+				</tr>
+				<tr>
+					<th>How frequent are you attending check ups</th>
+					<td>{{i['frequent_preg']}}</td>
+				</tr>
+				<tr>
+					<th>Medication</th>
+					<td>{{i['Medication']}}</td>
+				</tr>
+				<tr>
+					<th>Medice</th>
+					<td>
+						{{i['medice']}}
+					</td>
+				</tr>
+				<tr>
+					<th>Were there any complications in previous pregnancies</th>
+					<td>{{i['complications']}}</td>
+				</tr>
+				<tr>
+				<th>Details</th>
+				<td>{{i['details']}}</td></tr>
+				<tr><th>Age Status</th>
+				<td>{{i['age_status']}}</td></tr>
+				<tr><th>File</th>
+				<td><img src="/{{i['file_upload']}}" width="150px" height="150px"></td></tr>
+			</tr>
+			{% endfor %}
+		</table>
+		
+{% include 'footer.html' %}

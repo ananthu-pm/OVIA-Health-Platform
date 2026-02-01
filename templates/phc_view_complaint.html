@@ -1,0 +1,39 @@
+{% include 'phc_header.html'%}
+ <style type="text/css">
+		th,td{
+			padding: 20px;
+		}
+	</style>
+
+	
+	<center>
+
+	
+
+<table class="table">
+<h1>Complaint</h1>
+	<tr>
+		<th>Name</th>
+		<th>Complaint</th>
+		<th>Reply</th>
+		<th>Date&Time</th>
+	</tr>
+	{% for i in data['view']%}
+	<tr>
+		{% if i['user_type']=='doctor'%}
+	           <td>{{i['doc_name']}}</td>
+	     {% else %}
+               <td>{{i['fname']}}</td>
+         {% endif %}
+	<td>{{i['complaint']}}</td>
+	<td>{{i['reply']}}</td>
+	<td>{{i['date']}}</td>
+	{% if i['reply']== 'pending' %}
+	<td><a class="btn btn-success" href="phc_send_replay?comp_id={{i['complaint_id']}}" class="btn btn-outline-secondary">Reply</a></td>
+	{%endif%}
+	</tr>
+	{% endfor %}
+</table>
+</center>
+
+{% include 'footer.html'%}

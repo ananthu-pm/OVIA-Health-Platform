@@ -1,0 +1,27 @@
+{% include 'doctor_header.html' %}
+ <style type="text/css">
+		th,td{
+			padding: 20px;
+		}
+	</style>
+<center>
+<body>
+<h2>Emergency Contact</h2>
+<table class="table">
+	<tr>
+		<th>Phone</th>
+		<th>Home Address</th>
+		<th>Office Address</th>
+		<th>Relationship</th>
+	</tr>
+	{% for i in data['view'] %}
+	<tr>
+		<td>{{i['phone']}}</td>
+		<td>{{i['home_address']}}</td>
+		<td>{{i['office_address']}}</td>
+		<td>{{i['relationship']}}</td>
+	</tr>
+	{% endfor %}
+</table>
+</center>
+{% include 'footer.html' %}

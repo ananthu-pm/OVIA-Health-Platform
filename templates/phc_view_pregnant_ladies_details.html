@@ -1,0 +1,49 @@
+{% include 'phc_header.html'%}
+ <style type="text/css">
+		th,td{
+			padding: 20px;
+		}
+	</style>
+
+	
+	<center>
+<table class="table">
+<h1>View Pregnant Ladies</h1>	
+<tr>
+	<th>FirstName</th>
+	
+	<th>Doctor</th>
+	<th>place</th>
+	<th>Phone</th>
+	<th>Email</th>
+	<th>Spouse</th>
+	<th>Age</th>
+	<th>Marital_status</th>
+	<th>Height</th>
+	<th>Weight</th>
+</tr>
+{% for i in data['view']%}
+<tr>	
+	<td>{{i['fname']}} {{i['lname']}}</td>
+	<td>{{i['doc_name']}}</td>
+	<td>{{i['place']}}</td>
+	<td>{{i['phone']}}</td>
+	<td>{{i['email']}}</td>
+	<td>{{i['spouse']}}</td>
+	<td>{{i['age']}}</td>
+	<td>{{i['marital_status']}}</td>
+	<td>{{i['height']}}</td>
+	<td>{{i['weight']}}</td>
+
+
+	<td><a class="btn btn-primary" href="phc_view_medical_history?user_id={{i['user_id']}}"> Medical history</a></td>
+	<td><a class="btn btn-primary" href="phc_view_risk assessment?user_id={{i['user_id']}}"> Risk Assessment</a></td>
+	<td><a class="btn btn-primary" href="phc_view_food?user_id={{i['user_id']}}">food</a></td>
+	<td><a class="btn btn-primary" href="phc_add_vaccination?user_id={{i['user_id']}}">Add Vaccination Detils</a>
+	</td>
+
+</tr>
+{% endfor %}
+</table>
+
+{% include 'footer.html' %}

@@ -1,0 +1,132 @@
+{% include 'phc_header.html'%}
+
+<script type="text/javascript">
+function myfunction(event) {
+    var pa = document.getElementById('pwd').value;
+    var cpa = document.getElementById('c_pwd').value;
+    
+    if (pa === cpa) {
+        // Passwords match, continue with form submission
+    } else {
+        // Passwords don't match, prevent form submission and show an alert
+        event.preventDefault();
+        alert("Passwords do not match. Please check your password.");
+    }
+}
+
+</script>
+ <style type="text/css">
+		th,td{
+			padding: 20px;
+		}
+	</style>
+
+	<center>
+		{% if data['up'] %}
+	
+	<h1>Add Ashaworker</h1>
+	<table width="50%">
+			<form method="post">
+		<tr>
+			<th>First Name</th>
+			<td><input class="form-control" type="text" required="" pattern="[a-zA-Z]+" name="fname" value="{{data['up'][0]['fname']}}" placeholder="Enter Your First Name" ></td>
+		</tr>
+		<tr>
+			<th>Last Name</th>
+			<td><input class="form-control" type="text" required="" pattern="[a-zA-Z]+" name="lname" value="{{data['up'][0]['lname']}}" placeholder="Enter Your Last Name"
+				></td>
+		</tr>
+		<tr>
+			<th>Place</th>
+			<td><input class="form-control" type="text" required="" pattern="[a-zA-Z]+" name="place" value="{{data['up'][0]['place']}}" placeholder="Enter Your Place">
+			</td>
+		</tr>
+		<tr>
+			<th>Phone</th>
+			<td><input class="form-control" maxlength="10" minlength="8" type="text" required="" name="phone" value="{{data['up'][0]['a_phone']}}" pattern="[0-9]{10}" placeholder="Enter Your Number"></td>
+		</tr>
+		<tr>
+			<th>email</th>
+			<td><input class="form-control" type="email" name="email" required="" pattern="[a-z0-9._%+\-]+@[a-z0-9.\-]+\.[a-z]{2,}+$" value="{{data['up'][0]['email']}}"placeholder="Enter Your Email ID"></td>
+		</tr>
+			
+	
+		<tr>
+			<td style="text-align: center;" colspan="2"><input class="btn btn-success" type="submit" value="ADD" name="update"></td>
+		</tr>
+	</form>
+	</table>
+		{% else %}
+
+	<h1>Add Ashaworker</h1>
+	<table width="50%">
+		<form method="post">
+		<tr>
+			<th>First Name</th>
+			<td><input class="form-control" type="text" required="" pattern="[a-zA-Z]+" name="fname" placeholder="Enter Your First Name"></td>
+		</tr>
+			<tr>
+			<th>Last Name</th>
+			<td><input class="form-control" type="text" required="" pattern="[a-zA-Z]+" name="lname" placeholder="Enter Your Last Name"></td>
+		</tr>
+		<tr>
+			<th>Place</th>
+			<td><input class="form-control" type="text" required="" pattern="[a-zA-Z]+" name="place" placeholder="Enter Your Place"></td>
+		</tr>
+		<tr>
+			<th>Phone</th>
+			<td><input class="form-control" type="text" required="" name="phone" maxlength="10" minlength="8" placeholder="Enter Your Number"></td>
+		</tr>
+		<tr>
+			<th>Email</th>
+			<td><input class="form-control" type="email" name="email" required="" pattern="[a-z0-9._%+\-]+@[a-z0-9.\-]+\.[a-z]{2,}+$" placeholder="Enter Your Email ID"></td>
+		</tr>
+		
+					<tr>
+			<th>Username</th>
+			<td><input class="form-control" type="text" required="" pattern="[a-zA-Z]
+				+${5}" name="uname"></td>
+		</tr>
+		<tr>
+			<th>Password</th>
+			<td><input class="form-control" id="pwd" type="password" required="" name="pwd" pattern="(?=.*\d)(?=.*[a-z])(?=.*[A-Z]).{8,}"
+  title="Must contain at least one  number and one uppercase and lowercase letter, and at least 8 or more characters"></td>
+		</tr>
+			<tr>
+			<th>Confirm Password</th>
+			<td><input type="password" id="c_pwd" name="c_pwd" required="" pattern="(?=.*\d)(?=.*[a-z])(?=.*[A-Z]).{8,}"
+  title="Must contain at least one  number and one uppercase and lowercase letter, and at least 8 or more characters" placeholder="Enter Your Password" class="form-control"></td>
+		</tr>
+		<tr>
+			<td style="text-align: center;" colspan="2"><input class="btn btn-success" type="submit" name="add_asha" value="ADD" onclick="myfunction(event);"></td>
+		</tr>
+		</form>
+	</table>
+
+	{% endif %}
+	<table class="table">
+		<h1>View AshaWorkers</h1>
+		<tr>
+		<th>Name</th>
+		
+		<th>Phone</th>
+		<th>Place</th>
+		<th>Phc Name</th>
+		<th>Email</th>
+		</tr>
+		{% for i in data['asha_view'] %}
+		<tr>
+			<td>{{i['fname']}} {{i['lname']}}</td>
+			
+			<td>{{i['a_phone']}}</td>
+			<td>{{i['place']}}</td>
+			<td>{{i['name']}}</td>
+			<td>{{i['email']}}</td>
+			<td><a class="btn btn-success" href="?action=update&ashaworker_id={{i['ashaworker_id']}}&login_id={{i['login_id']}}">Update</a></td>
+			<td><a class="btn btn-danger" href="?action=delete&ashaworker_id={{i['ashaworker_id']}}">Delete</a></td>
+		</tr>
+		{% endfor %}
+	</table>
+</form>
+</center>
+{% include 'footer.html' %}

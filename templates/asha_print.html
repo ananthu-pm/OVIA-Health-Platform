@@ -1,0 +1,295 @@
+{% include 'asha_header.html'%}
+<center>
+	<style type="text/css">
+		body {
+  background: rgb(204,204,204); 
+}
+page {
+  background: white;
+  display: block;
+  margin: 0 auto;
+  margin-bottom: 0.5cm;
+  box-shadow: 0 0 0.5cm rgba(0,0,0,0.5);
+}
+page[size="A4"] {  
+  width: 21cm;
+  height: 29.7cm; 
+}
+page[size="A4"][layout="landscape"] {
+  width: 29.7cm;
+  height: 21cm;  
+}
+@media print {
+  body, page {
+    background: white;
+    margin: 0;
+    box-shadow: 0;
+  }
+ 
+ 
+}
+	</style>
+	
+  <script> 
+    function printDiv() { 
+      var divContents = document.getElementById("div_print").innerHTML; 
+      var a = window.open('', '', 'height=500, width=500'); 
+      a.document.write(divContents); 
+      a.document.close(); 
+      a.print(); 
+    } 
+  </script> 
+
+
+
+
+
+
+
+
+<body onload="printDiv()">
+		      <div id="div_print" class="cover-container d-flex w-100 h-100 p-3 mx-auto flex-column ">
+
+	<page size="A4" >
+		<table style="text-align: center; border: 1px solid" cellpadding="10%" width="90%"><br>	
+			<h1 style="font-size: 45px; font-family: Time new roman"><b>Primary Health Center</b></h1>
+		{% for i in data['view'] %}
+		<tr>	<th style="text-align: center;" colspan="2">Personal Info</th></tr>
+		<tr>
+			<th>Name</th>
+			<td>{{i['fname']}} {{i['lname']}}</td>
+		</tr>
+		<tr>
+			<th>Doctor</th>
+			<td>{{i['doc_name']}}</td>
+		</tr>
+		<tr>
+			<th>Place</th>
+			<td>{{i['place']}}</td>
+		</tr>
+		<tr>
+			<th>Phone</th>
+			<td>{{i['phone']}}</td>
+		</tr>
+		<tr>
+			<th>Email</th>
+			<td>{{i['email']}}</td>
+		</tr>
+		<tr>
+			<th>Spouse</th>
+			<td>{{i['spouse']}}</td>
+		</tr>
+		<tr>
+			<th>Age</th>
+			<td>{{i['age']}}</td>
+		</tr>
+		<tr>
+			<th>Marital Status</th>
+			<td>{{i['marital_status']}}</td>
+		</tr>
+		<tr>
+			<th style="text-align: center;" colspan="2"><b>Medical</b></th>
+		</tr>
+		<tr>
+			<th>Blood sugar</th>
+				<td>{{i['blood_sugar']}}</td></tr>
+				<tr>
+				<th>Pressure</th>
+			<td>{{i['pressure']}}</td></tr>
+			<tr>
+				<th>Blood pressure</th>
+				<td>{{i['blood_pressure']}}</td>
+			</tr>
+			<tr>
+				<th>Allergies</th>
+			<td>{{i['allergies']}}</td></tr>
+			<tr>
+				<th>type of allergy</th>
+				<td>{{i['typeallergy']}}</td>
+			</tr>
+				<tr><th>Surgical History</th>
+				<td>{{i['surgical_history']}}</td></tr>
+				<tr>
+					<th>surgical file</th>
+				<td><img src="/{{i['surgical_file']}}" width="150px" height="150px"></td></tr>
+				</tr>
+				<tr>
+					<th>Last mensuration date</th>
+					<td>{{i['mensuration']}}</td>
+				</tr>
+			</table>
+		</page>
+		<page size="A4"><br>	
+		<table style="text-align: center; border: 1px solid" cellpadding="10%" width="90%"><br>	
+				<tr>
+					<th>Estimated due date</th>
+					<td>{{i['Estimated']}}</td>
+				</tr>
+				<tr>
+					<th>Have you had previous pregnancies</th>
+					<td>{{i['pre_pregn']}}</td>
+				</tr>
+				<tr>
+					<th>If yes how many pregnancies have you had</th>
+					<td>{{i['many_preg']}}</td>
+				</tr>
+				<tr>
+					<th>How frequent are you attending check ups</th>
+					<td>{{i['frequent_preg']}}</td>
+				</tr>
+				<tr>
+					<th>Medication</th>
+					<td>{{i['Medication']}}</td>
+				</tr>
+				<tr>
+					<th>Medice</th>
+					<td>
+						{{i['medice']}}
+					</td>
+				</tr>
+				<tr>
+					<th>Were there any complications in previous pregnancies</th>
+					<td>{{i['complications']}}</td>
+				</tr>
+				<tr>
+					<th>Remarks</th>
+					<td>{{i['remark']}}</td>
+				</tr>
+				<tr>
+				<th>Details</th>
+				<td>{{i['details']}}</td></tr>
+				<tr><th>Age Status</th>
+				<td>{{i['age_status']}}</td></tr>
+				<tr><th>File</th>
+				<td><img src="/{{i['file_upload']}}" width="150px" height="150px"></td></tr>
+			</tr>
+	    <tr>
+			<th style="text-align: center;" colspan="2"><b>Risk Assessment</b></th>
+		</tr>
+		<tr>
+			<th>Diabetic</th>
+			<td>{{i['diabetic']}}</td></tr>
+			<tr>
+
+			<th>Gestational</th>
+			<td>{{i['gestational']}}</td></tr>
+			<tr>
+			<th>Hypertension</th>
+			<td>{{i['hypertension']}}</td></tr>
+			<tr>
+			<th>Asthma</th>
+			<td>{{i['asthma']}}</td></tr>
+			<tr>
+				<th>Heart diseases</th>
+				<td>{{i['Heart_diseases']}}</td></tr>
+				<tr>
+				<th>Infection</th>
+				<td>{{i['Infection']}}</td></tr>
+				<tr>
+				<th>Genetic factors</th>
+				<td>{{i['Genetic_factors']}}</td></tr>
+		
+				<tr>
+				<th>If any Specify</th>
+			    <td>{{i['Specify']}}</td></tr>
+				<tr>
+				<th>Maternal mental health</th>
+				<td>{{i['mental_health']}}</td></tr>
+					</table>
+</page>
+<page size="A4"><br>	
+		<table style="text-align: center; border: 1px solid" cellpadding="10%" width="90%"><br>
+				<tr>
+				<th>Smoke cigarettes or use of other products </th>
+				<td>{{i['cigarettes']}}</td></tr>
+				<tr>
+				<th>Use of any  following drug substance</th>
+				<td>{{i['drug']}}</td></tr>
+				<tr><th>Use of  any contraceptives</th>
+					<td>{{i['contraceptives']}}</td></tr>
+<tr><th>Are you experienced anu unsual symptoms during pregnancy</th>
+<td>{{i['unsual_sym']}}</td></tr>
+<tr><th>Have you had any vaginal bleeding or abdominal pain</th><td>{{i['vaginal']}}</td></tr>
+			<tr><th>Have you experienced any domestic violence or abuse during pregnancy</th>
+				<td>{{i['domestic']}}</td></tr>
+		
+		<tr>
+	    {% endfor %}
+	    {% for i in data['view2']%}
+
+	    <tr>
+			<th style="text-align: center;" colspan="2"><b>Emergency Contact</b></th>
+	    </tr>
+		<tr>
+			<th>Phone</th>
+			<td>{{i['phone']}}</td>
+		</tr>
+		<tr>
+			<th>Home Address</th>
+			<td>{{i['home_address']}}</td>
+		</tr>
+		<tr>
+			<th>Office Address</th>
+			<td>{{i['office_address']}}</td>
+		</tr>
+		<tr>
+			<th>Relationship</th>
+			<td>{{i['relationship']}}</td>
+		</tr>
+
+		  <tr>
+			<th style="text-align: center;" colspan="2"><b>Food</b></th>
+	    </tr>
+	    <tr>
+			<th>Food</th>
+			<td>{{i['food']}}</td>
+		</tr>
+		<tr>
+			<th>Details</th>
+			<td>{{i['details']}}</td>
+		</tr>
+		<tr>
+			<th>Image</th>
+			<td><img src="/{{i['image']}}" width="150px" height="150px"></td>
+		</tr>
+		{% endfor %}
+	
+		 <tr>
+			<th style="text-align: center;" colspan="2"><b>Vaccination</b></th>
+	    </tr>
+		{% for i in data['view3']%}
+
+	    <tr>
+			<th>Vaccination</th>
+			<td>{{i['vaccination']}}</td>
+		</tr>
+		<tr>
+			<th>Details</th>
+			<td>{{i['details']}}</td>
+		</tr>
+		<tr>
+			<th>Date</th>
+			<td>{{i['date']}}</td>
+		</tr>
+		{% endfor %}
+		<tr>
+		</tr>
+	</table>
+		</page>
+		<page size="A4"><br><br>	
+		<table style="text-align: center; border: 1px solid" cellpadding="10%" width="90%">
+			<tr>
+			<th style="text-align: center;" colspan="2"><b>Remark</b></th>
+	    </tr>
+			{% for i in data['view4'] %}
+			<tr>
+				<th>Remark</th>
+				<td>{{i['remark']}}</td>
+			</tr>
+			{% endfor %}
+		</table>
+	</page>
+</body>
+</div>
+</center>
+{% include 'footer.html'%}

@@ -1,0 +1,18 @@
+{% include 'asha_header.html'%}
+<table class="table">
+	<tr>
+		<th>Vaccination</th>
+		<th>Details</th>
+		<th>Availability</th>
+		<th>due Date</th>
+	</tr>
+	{% for i in data['view'] %}
+	<tr>
+		<td>{{i['vacc_name']}}</td>
+		<td>{{i['vacc_details']}}</td>
+		<td>{{i['vacc_ava']}}</td>
+		<td>{{i['due_date']}}</td>
+	</tr>
+	{% endfor %}
+</table>
+{%include 'footer.html' %}

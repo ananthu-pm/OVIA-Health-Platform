@@ -1,0 +1,340 @@
+{% include 'asha_header.html' %}
+ <style type="text/css">
+		th,td{
+			padding: 20px;
+		}
+	</style>
+<center>
+<body>
+	<h1>Medical</h1>
+	<form method="post" enctype="multipart/form-data">
+		{% if data['up'] %}
+			<table>
+			<tr>
+				<th>Blood sugar</th>
+				<td><select name="blood_sugar" required="" class="form-control">
+					<option value="yes">yes</option>
+					<option value="yes">No</option>
+				</select></td>
+			</tr>
+			<tr>
+				<th>Pressure</th>
+					<td>
+						<select name="pressure" required=""  class="form-control">
+							<option value="yes">Yes</option>
+							<option value="no">No</option>
+						</select>
+					</td>
+			</tr>
+			<tr>
+				<th>Blood pressure</th>
+				<td><input type="text" name="blood_pressure" value="{{data['up'][0]['blood_pressure']}}" class="form-control"></td>
+
+			</tr>
+			<tr>
+				<th>Allergies</th>
+			<td><select name="allergies"  required="" class="form-control">
+					<option value="yes">yes</option>
+					<option value="No">No</option>
+				</select>
+			</tr>
+			<tr>
+				<th>Type of allergy</th>
+				<td><input type="text" name="typeallergy" value="{{data['up'][0]['typeallergy']}}"  class="form-control"></td>
+			</tr>
+			<tr>
+				<th>Surgical history</th>
+							<td><select name="surgical" required=""  class="form-control">
+					<option value="yes">yes</option>
+					<option value="No">No</option>
+				</select></td>
+			</tr>
+			<tr>
+				<th>Surgical history</th>
+							<td><input type="file" name="surgical_file"></td>
+			</tr>
+			
+			<tr>
+				<th>Last mensuration date</th>
+				<td><input type="date" name="mensuration" value="{{data['up'][0]['mensuration']}}" required="" class="form-control"></td>
+			</tr>
+			<tr>
+				<th>Estimated due date</th>
+				<td><input type="date" name="Estimated" value="{{data['up'][0]['Estimated']}}" required="" class="form-control"></td>
+			</tr>
+			<tr>
+			<th>Have you had previous pregnancies</th>
+			<td>
+				<select name="uname" class="form-control" id="usernameInput">
+					<option value="no">no</option>
+					<option value="yes">yes</option>
+				</select>
+			</td>
+		</tr>
+			 <tr id="passwordRow" style="display: none;">
+			<th>If yes how many pregnancies have you had</th>
+			<td>
+					<input type="text" name="password"   class="form-control">>
+					
+			</td>
+		</tr>
+
+			<script>
+    document.getElementById("usernameInput").addEventListener("input", function () {
+        const passwordRow = document.getElementById("passwordRow");
+        if (this.value.trim() !== "") {
+            passwordRow.style.display = "table-row";
+        } else {
+            passwordRow.style.display = "none";
+        }
+    });
+</script>
+			<tr>
+				<TH>How frequent are you attending check ups</TH>
+				<TD><input type="text" name="frequent_preg" required="" value="{{data['up'][0]['frequent_preg']}}" class="form-control"></TD>
+			</tr>
+			<tr>
+				<th>Medication</th>
+				<td><select name="Medication" required=""  class="form-control">
+					<option value="yes">yes</option>
+					<option value="No">No</option>
+				</select></td>
+			</tr>
+			<tr>
+				<th>Name of medicine</th>
+				<td><input type="text" name="medice"  value="{{data['up'][0]['medice']}}" class="form-control"></td>
+			</tr>
+			<tr>
+				<th>Were there any complications in previous pregnancies</th>
+				<td><select name="complications" required=""  class="form-control">
+					<option value="yes">yes</option>
+					<option value="No">No</option>
+				</select></td>
+			</tr>
+			
+
+			<tr>
+				<th>Details</th>
+				<td><textarea class="form-control" required=""  name="details">{{data['up'][0]['details']}}</textarea></td>
+			</tr>
+			<tr>
+				<th>File upload</th>
+				<td><input type="file" name="image" required=""  class="form-control"></td>
+			</tr>
+			<tr>
+				<td style="text-align: center;" colspan="2"><input class="btn btn-success" type="submit" name="update" value="ADD"></td>
+			</tr>
+
+		</table>
+		</>
+		{% else %}
+		<form method="post">
+		<table>
+			<tr>
+				<th>Blood sugar</th>
+				<td><select name="blood_sugar" required="" class="form-control">
+					<option value="yes">yes</option>
+					<option value="yes">No</option>
+				</select></td>
+			</tr>
+			<tr>
+				<th>Pressure</th>
+					<td>
+						<select name="pressure" required=""  class="form-control">
+							<option value="yes">Yes</option>
+							<option value="no">No</option>
+						</select>
+					</td>
+			</tr>
+			<tr>
+				<th>Blood pressure</th>
+				<td><input type="text" name="blood_pressure" class="form-control"></td>
+
+			</tr>
+			<tr>
+				<th>Allergies</th>
+			<td><select name="allergies"  required="" class="form-control">
+					<option value="yes">yes</option>
+					<option value="No">No</option>
+				</select>
+			</tr>
+			<tr>
+				<th>Type of allergy</th>
+				<td><input type="text" name="typeallergy" class="form-control"></td>
+			</tr>
+			<tr>
+				<th>Surgical history</th>
+							<td><select name="surgical" required=""  class="form-control">
+					<option value="yes">yes</option>
+					<option value="No">No</option>
+				</select></td>
+			</tr>
+			<tr>
+				<th>Surgical history file</th>
+							<td><input type="file" name="surgical_file" class="form-control"></td>
+			</tr>
+			<tr>
+				<th>Last mensuration date</th>
+				<td><input type="date" name="mensuration" required="" class="form-control"></td>
+			</tr>
+			
+			<tr>
+				<th>Estimated due date</th>
+				<td><input type="date" name="Estimated" required="" class="form-control"></td>
+			</tr>
+			
+			<tr>
+			<th>Have you had previous pregnancies</th>
+			<td>
+				<select name="uname" class="form-control" id="usernameInput">
+					<option value="no">no</option>
+					<option value="yes">yes</option>
+				</select>
+			</td>
+		</tr>
+			 <tr id="passwordRow" style="display: none;">
+			<th>If yes how many pregnancies have you had</th>
+			<td>
+					<input type="text" name="password"   class="form-control">>
+					
+			</td>
+		</tr>
+
+			<script>
+    document.getElementById("usernameInput").addEventListener("input", function () {
+        const passwordRow = document.getElementById("passwordRow");
+        if (this.value.trim() !== "") {
+            passwordRow.style.display = "table-row";
+        } else {
+            passwordRow.style.display = "none";
+        }
+    });
+</script>
+			<tr>
+				<TH>How frequent are you attending check ups</TH>
+				<TD><input type="text" name="frequent_preg" required="" class="form-control"></TD>
+			</tr>
+			<tr>
+				<th>Medication</th>
+				<td><select name="Medication" required=""  class="form-control">
+					<option value="yes">yes</option>
+					<option value="No">No</option>
+				</select></td>
+			</tr>
+			<tr>
+				<th>Name of medicine</th>
+				<td><input type="text" name="medice" class="form-control"></td>
+			</tr>
+			<tr>
+				<th>Were there any complications in previous pregnancies</th>
+				<td><select name="complications" required=""  class="form-control">
+					<option value="No">No</option>
+					<option value="yes">yes</option>
+					
+				</select></td>
+			</tr>
+			
+
+			<tr>
+				<th>Details</th>
+				<td><textarea class="form-control" required=""  name="details"></textarea></td>
+			</tr>
+			<tr>
+				<th>File upload</th>
+				<td><input type="file" name="image" required=""  class="form-control"></td>
+			</tr>
+			<tr>
+				<td style="text-align: center;" colspan="2"><input type="submit" class="btn btn-success" name="medical_add" value="ADD"></td>
+			</tr>
+
+		</table>
+		</form>
+	
+		{% endif %}
+		<h1>Medical</h1>
+
+		<table class="table table-bordered" style="text-align: center;"> 
+				{% for i in data['view']%}
+			<tr>
+				
+				<th width="800px">Blood sugar</th>
+				<td>{{i['blood_sugar']}}</td></tr>
+				<tr>
+				<th>Pressure</th>
+			<td>{{i['pressure']}}</td></tr>
+			<tr>
+				<th>Blood pressure</th>
+				<td>{{i['blood_pressure']}}</td>
+			</tr>
+			<tr>
+				<th>Allergies</th>
+			<td>{{i['allergies']}}</td></tr>
+			<tr>
+				<th>type of allergy</th>
+				<td>{{i['typeallergy']}}</td>
+			</tr>
+				<tr><th>Surgical History</th>
+				<td>{{i['surgical_history']}}</td></tr>
+				<tr>
+					<th>surgical file</th>
+				<td><img src="/{{i['surgical_file']}}" width="150px" height="150px"></td></tr>
+				</tr>
+				<tr>
+					<th>Last mensuration date</th>
+					<td>{{i['mensuration']}}</td>
+				</tr>
+				<tr>
+					<th>Estimated due date</th>
+					<td>{{i['Estimated']}}</td>
+				</tr>
+				<tr>
+					<th>Have you had previous pregnancies</th>
+					<td>{{i['pre_pregn']}}</td>
+				</tr>
+				<tr>
+					<th>If yes how many pregnancies have you had</th>
+					<td>{{i['many_preg']}}</td>
+				</tr>
+				<tr>
+					<th>How frequent are you attending check ups</th>
+					<td>{{i['frequent_preg']}}</td>
+				</tr>
+				<tr>
+					<th>Medication</th>
+					<td>{{i['Medication']}}</td>
+				</tr>
+				<tr>
+					<th>Medice</th>
+					<td>
+						{{i['medice']}}
+					</td>
+				</tr>
+				<tr>
+					<th>Were there any complications in previous pregnancies</th>
+					<td>{{i['complications']}}</td>
+				</tr>
+				<tr>
+				<th>Details</th>
+				<td>{{i['details']}}</td></tr>
+				<tr><th>Age Status</th>
+				<td>{{i['age_status']}}</td></tr>
+				<tr><th>File</th>
+				<td><img src="/{{i['file_upload']}}" width="150px" height="150px"></td></tr>
+			</tr>
+		
+			<tr>		
+				
+				
+<td style="text-align: right;" ><a class="btn btn-success" 
+	href="?action=update&user_id={{i['user_id']}}">update</a></td>
+				<td style="text-align: left;"><a class="btn btn-danger" 
+					href="?action=delete&user_id={{i['user_id']}}">Delete</a></td>		
+		
+
+					</tr>
+			{% endfor %}
+		</table>
+	</form>
+</center>
+
+{% include 'footer.html' %}

@@ -1,0 +1,25 @@
+{% include 'asha_header.html'%}
+ <style type="text/css">
+		th,td{
+			padding: 20px;
+		}
+	</style>
+<center>
+<body>
+<h2>Food Details</h2>
+<table class="table">
+	<tr>
+		<th>Food</th>
+		<th>Details</th>
+		<th>Image</th>
+	</tr>
+	{% for i in data['view'] %}
+	<tr>
+		<td>{{i['food']}}</td>
+		<td>{{i['details']}}</td>
+	    <td><img src="/{{i['image']}}" width="150px" height="150px"></td>
+	</tr>
+	{% endfor %}
+</table>
+<center>
+{% include 'footer.html' %}

@@ -1,0 +1,7 @@
+{% include 'asha_header.html' %}
+{% for i in data['view'] %}
+<center><h1>Gallery</h1></center>
+		<img src="/{{i['images']}}" width="150px" height="150px"></td>
+
+{% endfor%}
+{% include 'footer.html' %}

@@ -1,0 +1,52 @@
+{% include 'doctor_header.html' %}
+ <style type="text/css">
+		th,td{
+			padding: 20px;
+		}
+	</style>
+	<center>
+		<h1>Pregnant Ladies Details</h1>
+<table class="table">	
+<tr>
+	<th>Name</th>
+	
+	<th>Place</th>
+	<th>Phone</th>
+	<th>Email</th>
+	<th>Spouse</th>
+	<th>Age</th>
+	<th>Marital Status</th>
+	<th>height</th>
+	<th>Weight</th>
+	<th>Status</th>
+</tr>
+{% for i in data['view']%}
+<tr>	
+	<td>{{i['fname']}} {{i['lname']}}</td>
+	
+	<td>{{i['place']}}</td>
+	<td>{{i['phone']}}</td>
+	<td>{{i['email']}}</td>
+	<td>{{i['spouse']}}</td>
+	<td>{{i['age']}}</td>
+	<td>{{i['marital_status']}}</td>
+	<td>{{i['height']}}</td>
+	<td>{{i['weight']}}</td>
+
+	<td>{{i['status']}}</td>
+
+	<td><a class="btn btn-outline-primary" href="doctor_view_medical_history?user_id={{i['user_id']}}"> Medical</a></td>
+	<td><a class="btn btn-outline-primary" href="doctor_view_risk_assessment?user_id={{i['user_id']}}"> RiskAssessment</a></td>
+	<td><a class="btn btn-outline-primary" href="doctor_manage_food?user_id={{i['user_id']}}">Food </a></td>
+	<td><a class="btn btn-outline-primary" href="doctor_view_vaccination?user_id={{i['user_id']}}"> Vaccination</a></td>
+	<td><a class="btn btn-outline-primary" href="doctor_view_emergency_contact?user_id={{i['user_id']}}"> EmergencyContact</a></td>
+	<td><a href="doctor_remark?user_id={{i['user_id']}}" class="btn btn-success">Remark</a></td>
+
+	
+
+</tr>
+{% endfor %}
+</table>
+</center>
+
+{% include 'footer.html' %}

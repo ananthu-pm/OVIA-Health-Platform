@@ -1,0 +1,57 @@
+{% include 'doctor_header.html' %}
+ <style type="text/css">
+		th,td{
+			padding: 20px;
+		}
+	</style>
+	<center>
+<body>
+<h1>Risk Assessment</h1>	
+	<table class="table table-bordered" style="text-align: center;">
+		{% for i in data['view'] %}
+		<tr>
+
+			<th width="800px">Diabetic</th>
+			<td>{{i['diabetic']}}</td></tr>
+			<tr>
+
+			<th>Gestational</th>
+			<td>{{i['gestational']}}</td></tr>
+			<tr>
+			<th>Hypertension</th>
+			<td>{{i['hypertension']}}</td></tr>
+			<tr>
+			<th>Asthma</th>
+			<td>{{i['asthma']}}</td></tr>
+			<tr>
+				<th>Heart diseases</th>
+				<td>{{i['Heart_diseases']}}</td></tr>
+				<tr>
+				<th>Infection</th>
+				<td>{{i['Infection']}}</td></tr>
+				<tr>
+				<th>Genetic factors</th>
+				<td>{{i['Genetic_factors']}}</td></tr>
+				<tr>
+				<th>If any Specify</th>
+			    <td>{{i['Specify']}}</td></tr>
+				<tr>
+				<th>Maternal mental health</th>
+				<td>{{i['mental_health']}}</td></tr>
+				<tr>
+				<th>Smoke cigarettes or use of other products </th>
+				<td>{{i['cigarettes']}}</td></tr>
+				<tr>
+				<th>Use of any  following drug substance</th>
+				<td>{{i['drug']}}</td></tr>
+				<tr><th>Use of  any contraceptives</th>
+					<td>{{i['contraceptives']}}</td></tr>
+<tr><th>Are you experienced anu unsual symptoms during pregnancy</th>
+<td>{{i['unsual_sym']}}</td></tr>
+<tr><th>Have you had any vaginal bleeding or abdominal pain</th><td>{{i['vaginal']}}</td></tr>
+			<tr><th>Have you experienced any domestic violence or abuse during pregnancy</th>
+				<td>{{i['domestic']}}</td></tr>
+				{% endfor%}
+</center>
+</table>
+{% include 'footer.html'%}

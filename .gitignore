@@ -1,0 +1,48 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+venv/
+.venv/
+ENV/
+
+# Flask
+instance/
+.webassets-cache
+.env
+.flaskenv
+
+# IDE - IntelliJ/PyCharm
+.idea/
+*.iml
+cmake-build-*/
+.DS_Store
+
+# IDE - VS Code
+.vscode/
+
+# Database
+*.sqlite3
+*.db
+
+# OS
+Thumbs.db
+desktop.ini

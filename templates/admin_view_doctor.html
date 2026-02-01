@@ -1,0 +1,30 @@
+{% include 'admin_header.html'%}
+<center>
+	<h1>Doctors</h1>
+	<table class="table">
+		<tr>
+			<th>Name</th>
+			<th>Place</th>
+			<th>Phone</th>
+			<th>PHC</th>
+			<th>Email</th>
+			<th>Pincode</th>
+			<th></th>
+			<th></th>
+		</tr>
+		{% for i in data['view']%}
+		<tr>
+			<td>{{i['doc_name']}}</td>
+			<td>{{i['place']}}</td>
+			<td>{{i['h_phone']}}</td>
+			<td>{{i['phc_name']}}</td>
+			<td>{{i['doc_email']}}</td>
+			<td>{{i['h_pincode']}}</td>
+			<td><a class="btn btn-success" href="admin_edit_doctor?health_id={{i['health_id']}}">Edit</a></td>
+			<td><a class="btn btn-danger"
+					href="?action=delete&login_id={{i['login_id']}}&health_id={{i['health_id']}}">Delete</a></td>
+		</tr>
+		{% endfor %}
+	</table>
+</center>
+{% include 'footer.html'%}

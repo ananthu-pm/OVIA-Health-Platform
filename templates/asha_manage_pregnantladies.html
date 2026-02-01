@@ -1,0 +1,188 @@
+{% include 'asha_header.html'%}
+  <style type="text/css">
+		th,td{
+			padding: 20px;
+		}
+	</style>
+<center>
+<h1>Add pregnant ladies details</h1>
+<form method="post">
+	{% if data['up'] %}
+		<table width="50%">
+		<tr>
+			<th>First Name</th>
+			<td><input type="text" required="" name="fname" placeholder="Enter First Name" value="{{data['up'][0]['fname']}}" class="form-control"></td>
+		</tr>
+		<tr>
+			<th>Last Name</th>
+			<td><input type="text" required="" name="lname" placeholder="Enter Last Name" value="{{data['up'][0]['lname']}}" class="form-control"></td>
+		</tr>
+<tr>
+			<tr>
+					
+			<th>Doctor Name</th>
+					<td><select name="doc_name" required="" class="form-control">
+						{% for i in data['doctorview']%}
+
+				<option value="{{i['health_id']}}">{{i['doc_name']}} </option>
+				{% endfor %}
+			</select></td>
+		</tr>
+		<tr>
+			<th>Place</th>
+			<td><input type="text" name="place" required="" placeholder="Enter Place" value="{{data['up'][0]['place']}}" class="form-control"></td>
+		</tr>
+		<tr>
+			<th>Phone</th>
+			<td><input maxlength="10" minlength="8" type="text" name="phone" required="" placeholder="Enter Phone number" value="{{data['up'][0]['phone']}}" class="form-control"></td>
+		</tr>
+		<tr>
+			<th>Email</th>
+			<td><input type="email" name="email" required="" class="form-control" placeholder="Enter Email ID" value="{{data['up'][0]['email']}}"></td>
+		</tr>
+		<tr>
+			<th>Spouse</th>
+			<td><input type="text" name="spouse" required="" class="form-control" value="{{data['up'][0]['spouse']}}"></td>
+		</tr>
+		<tr>
+			<th>Age</th>
+			<td><input type="number" name="age" required="" placeholder="Enter Age" value="{{data['up'][0]['age']}}" class="form-control"></td>
+		</tr>
+		<tr>
+			<th>Marital Status</th>
+			<td><select name="m_status" required="" class="form-control">
+				<option>select</option>
+				<option value="">Married</option>
+				<option>Unmarried</option>
+			</select></td>
+			<tr>
+			<th>Height</th>
+			<td><input type="text" name="height" required="" class="form-control" value="{{data['up'][0]['height']}}"></td>
+		</tr>
+		<tr>
+			<th>weight</th>
+			<td><input type="text" name="weight" required="" class="form-control" value="{{data['up'][0]['weight']}}"></td>
+		</tr>
+				<!-- <input type="radio" name="m_status" required="" value="married" value="{{data['up'][0]['marital_status']}}">Married
+				<input type="radio" name="m_status" value="unmarried" value="{{data['up'][0]['marital_status']}}">Unmarried</td> -->
+		</tr>
+		<tr>
+			<td style="text-align: center;" colspan="2"><input type="submit" name="update" class="btn btn-success value="ADD"></td>
+		</tr>
+
+	</table>
+	{%else%}
+	<table width="50%">
+		<tr>
+			<th>First Name</th>
+			<td><input type="text" pattern="[a-zA-Z]+" required="" name="fname" placeholder="Enter First Name" class="form-control"></td>
+		</tr>
+		<tr>
+			<th>Last Name</th>
+			<td><input type="text" pattern="[a-zA-Z]+" name="lname" required="" placeholder="Enter Last Name" class="form-control"></td>
+		</tr>
+
+		<tr>
+					
+			<th>Doctor Name</th>
+					<td><select name="doc_name" required="" class="form-control">
+						{% for i in data['doctorview']%}
+
+				<option value="{{i['health_id']}}">{{i['doc_name']}}
+				</option>
+				{% endfor %}
+			</select></td>
+		</tr>
+		<tr>
+			<th>Place</th>
+			<td><input type="text" pattern="[a-zA-Z]+" name="place" required="" placeholder="Enter Place" class="form-control"></td>
+		</tr>
+		<tr>
+			<th>Phone</th>
+			<td><input type="text" maxlength="10" minlength="8" name="phone" required="" placeholder="Enter Phone number" class="form-control"></td>
+		</tr>
+		<tr>
+			<th>Email</th>
+			<td><input type="email" class="form-control" required="" name="email" placeholder="Enter Email ID"></td>
+		</tr>
+		<tr>
+			<th>Spouse</th>
+			<td><input type="text" name="spouse" required="" class="form-control"></td>
+		</tr>
+		<tr>
+			<th>Age</th>
+			<td><input type="number" name="age" required="" placeholder="Enter Age" class="form-control"></td>
+		</tr>
+		<tr>
+			<th>Marital Status</th>
+			<td><select name="m_status" required="" class="form-control">
+				<option>Select</option>
+				<option>Married</option>
+				<option>Unmarried</option>
+			</select></td>
+		</tr>
+		<tr>
+			<th>Height</th>
+			<td><input type="text" name="height" required="" class="form-control"></td>
+		</tr>
+		<tr>
+			<th>weight</th>
+			<td><input type="text" name="weight" required="" class="form-control"></td>
+		</tr>
+		<tr>
+			<td style="text-align: center;" colspan="2"><input class="btn btn-success"type="submit" name="add_details" value="ADD"></td>
+		</tr>
+
+	</table>
+	{% endif%}
+	<table class="table">
+		<h1>Pregnant Ladies</h1>
+		<tr>
+			<th>Name</th>
+			
+			<th>Place</th>
+			<th>Phone</th>
+			<th>Email</th>
+			<th>Spouse</th>
+			<th>Age</th>
+			<th>Marital</th>
+			<th>Height</th>
+			<th>Weight</th>
+			<th>Status</th>
+		</tr>
+		{% for i in data['pregnant_ladies_view']%}
+		<tr>
+			
+			<td>{{i['fname']}} {{i['lname']}}</td>
+			
+			<td>{{i['place']}}</td>
+			<td>{{i['phone']}}</td>
+			<td>{{i['email']}}</td>
+			<td>{{i['spouse']}}</td>
+			<td>{{i['age']}}</td>
+			<td>{{i['marital_status']}}</td>
+			<td>{{i['height']}}</td>
+			<td>{{i['weight']}}</td>
+			<td>{{i['status']}}</td>
+		
+			<td><a href="?action=update&user_id={{i['user_id']}}" class="btn btn-success">Update</a></td>
+			<td><a href="?action=delete&user_id={{i['user_id']}}" class="btn btn-danger">Delete</a></td>
+			<td><a href="asha_add_medical?user_id={{i['user_id']}}" class="btn btn-outline-primary">Medical</a></td>
+			<td><a class="btn btn-outline-primary" href="asha_add_risk_assessment?user_id={{i['user_id']}}">RiskAssessment</a></td>
+			<td><a class="btn btn-outline-primary" href="asha_add_emergency_con?user_id={{i['user_id']}}">Emergency</a></td>
+			<td><a class="btn btn-outline-primary" href="asha_view_food?user_id={{i['user_id']}}">
+			Food</a></td>
+			<td><a class="btn btn-outline-primary" href="asha_view_vaccination_request?user_id={{i['user_id']}}">Vaccination</a></td>
+			{% if i['status']=="added" %}
+			<td><a class="btn btn-secondary" href="?action=forword&user_id={{i['user_id']}}">Forword</a></td>
+			{% endif%}
+			<td><a href="asha_print?user_id={{i['user_id']}}" class="btn btn-outline-primary">Print</a></td>
+			
+		</tr>
+		{% endfor %}
+
+
+	</table>
+</form>
+</center>
+{% include 'footer.html'%}

@@ -1,0 +1,25 @@
+{% include 'doctor_header.html'%}
+ <style type="text/css">
+		th,td{
+			padding: 20px;
+		}
+	</style>
+	<center>
+<body>
+	<h1>Vaccination Details</h1>
+<table class="table">
+	<tr>
+		<th>Vaccination</th>
+		<th>Details</th>
+		<th>Date</th>
+	</tr>
+	{% for i in data['view']%}
+	<tr>
+		<td>{{i['vaccination']}}</td>
+		<td>{{i['details']}}</td>
+		<td>{{i['date']}}</td>
+	</tr>
+	{% endfor%}
+</table>
+</center>
+{% include 'footer.html' %}
